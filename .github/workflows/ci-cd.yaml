@@ -23,7 +23,7 @@ jobs:
   ci:
     name: Frontend Python CI
     if: github.event_name != 'workflow_dispatch'
-    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-ci-python.yaml@master
+    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-ci-frontend.yaml@master
     with:
       trigger_event: ${{ github.event_name }}
       source_sha: ${{ github.event.pull_request.head.sha || github.sha }}
