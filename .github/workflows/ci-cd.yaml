@@ -23,7 +23,7 @@ jobs:
   ci:
     name: Frontend Python CI
     if: github.event_name != 'workflow_dispatch'
-    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-ci-python.yaml@main
+    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-ci-python.yaml@master
     with:
       trigger_event: ${{ github.event_name }}
       source_sha: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -42,7 +42,7 @@ jobs:
   release:
     name: Frontend Production Release
     if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
-    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-release.yml@main
+    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-release.yml@master
     with:
       release_tag: ${{ inputs.release_tag }}
       service_name: frontend-service
