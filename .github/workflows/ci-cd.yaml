@@ -1,13 +1,13 @@
-name: Frontend CI/CD
+name: Frontend Python CI/CD
 
 on:
   push:
     branches:
-      - test
+      - main
 
   pull_request:
     branches:
-      - test
+      - main
 
   workflow_dispatch:
     inputs:
@@ -21,18 +21,21 @@ permissions:
 
 jobs:
   ci:
-    name: Frontend CI
+    name: Frontend Python CI
     if: github.event_name != 'workflow_dispatch'
-    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-ci-frontend.yaml@main
+    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-ci-python.yaml@main
     with:
       trigger_event: ${{ github.event_name }}
       source_sha: ${{ github.event.pull_request.head.sha || github.sha }}
+      service_name: frontend-service
+      image_name: frontend
+      helm_service_key: frontend
       python_version: "3.10"
       working_directory: "."
       docker_context: "."
       dockerfile_path: "./Dockerfile"
       infra_repository: CodeReviewer-org/platform-deployment
-      dev_infra_ref: test
+      dev_infra_ref: main
       dev_values_path: helm/values-dev.yaml
     secrets: inherit
 
@@ -46,7 +49,7 @@ jobs:
       image_name: frontend
       helm_service_key: frontend
       infra_repository: CodeReviewer-org/platform-deployment
-      dev_infra_ref: test
+      dev_infra_ref: main
       prod_infra_ref: main
       dev_values_path: helm/values-dev.yaml
       prod_values_path: helm/values-prod.yaml
