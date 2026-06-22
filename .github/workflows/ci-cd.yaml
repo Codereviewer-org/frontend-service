@@ -1,0 +1,53 @@
+name: Frontend CI/CD
+
+on:
+  push:
+    branches:
+      - test
+
+  pull_request:
+    branches:
+      - test
+
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Production release tag, for example v1.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Frontend CI
+    if: github.event_name != 'workflow_dispatch'
+    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-ci-frontend.yaml@main
+    with:
+      trigger_event: ${{ github.event_name }}
+      source_sha: ${{ github.event.pull_request.head.sha || github.sha }}
+      python_version: "3.10"
+      working_directory: "."
+      docker_context: "."
+      dockerfile_path: "./Dockerfile"
+      infra_repository: CodeReviewer-org/platform-deployment
+      dev_infra_ref: test
+      dev_values_path: helm/values-dev.yaml
+    secrets: inherit
+
+  release:
+    name: Frontend Production Release
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+    uses: CodeReviewer-org/codereviewer-main/.github/workflows/reusable-release.yml@main
+    with:
+      release_tag: ${{ inputs.release_tag }}
+      service_name: frontend-service
+      image_name: frontend
+      helm_service_key: frontend
+      infra_repository: CodeReviewer-org/platform-deployment
+      dev_infra_ref: test
+      prod_infra_ref: main
+      dev_values_path: helm/values-dev.yaml
+      prod_values_path: helm/values-prod.yaml
+    secrets: inherit
