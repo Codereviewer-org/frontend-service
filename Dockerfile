@@ -10,7 +10,7 @@ WORKDIR /build
 # Install dependencies into a virtual environment that can be copied cleanly
 # into the runtime image.
 RUN python -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
+ENV PATH="/opt/venv/bin:$PATH" 
 
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir -r requirements.txt
